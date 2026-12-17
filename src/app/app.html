@@ -1,0 +1,75 @@
+@if (loader() !== 'gone') {
+  <div class="loader" [class.hide]="loader() === 'hide'"><img [src]="IMG.logo" alt="Mahalaxmi Yuvak Mandal"><span></span></div>
+}
+<div class="progress" [style.width.%]="progress()"></div>
+
+<header class="hdr" [class.sm]="scrolled()">
+  <div class="container hdr-in">
+    <a routerLink="/" class="logo" aria-label="Mahalaxmi Yuvak Mandal – Home"><img [src]="IMG.logo" alt="Mahalaxmi Yuvak Mandal"></a>
+
+    <nav [class.open]="open()" aria-label="Main">
+      @for (n of nav; track n.path) {
+        <a [routerLink]="n.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: n.path === '/' }" (click)="open.set(false)">{{ l.t(n.key) }}</a>
+      }
+    </nav>
+
+    <div class="tools">
+      <div class="theme">
+        <button type="button" class="tbtn" (click)="themeOpen.set(!themeOpen())" [attr.aria-expanded]="themeOpen()" aria-label="Change colour theme" title="Change theme">🎨</button>
+        @if (themeOpen()) {
+          <div class="tpop" role="menu">
+            <b>{{ l.t('th.title') }}</b>
+            <div>
+              @for (t of th.themes; track t.id) {
+                <button type="button" [class.on]="th.current() === t.id" (click)="pick(t.id)" [title]="t.name" [attr.aria-label]="t.name"><i [style.background]="t.color"></i></button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      <div class="lang">
+        @for (x of langs; track x.code) {
+          <button type="button" [class.on]="l.lang() === x.code" (click)="l.set(x.code)">{{ x.label }}</button>
+        }
+      </div>
+      <button type="button" class="burger" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main><router-outlet /></main>
+
+<footer class="ftr">
+  <div class="container ftr-grid">
+    <div>
+      <a routerLink="/" class="flogo"><img [src]="IMG.logo" alt="Mahalaxmi Yuvak Mandal"></a>
+      <p class="fabout">{{ l.t('f.about') }}<br>{{ l.t('loc') }}</p>
+    </div>
+    <div>
+      <h4>{{ l.t('f.links') }}</h4>
+      <ul class="two">
+        <li><a routerLink="/">{{ l.t('nav.home') }}</a></li><li><a routerLink="/padyatra">{{ l.t('nav.padyatra') }}</a></li>
+        <li><a routerLink="/temple">{{ l.t('nav.temple') }}</a></li><li><a routerLink="/seva">{{ l.t('nav.seva') }}</a></li>
+        <li><a routerLink="/events">{{ l.t('nav.events') }}</a></li><li><a routerLink="/contact">{{ l.t('nav.contact') }}</a></li>
+        <li><a routerLink="/gallery">{{ l.t('nav.gallery') }}</a></li><li><a routerLink="/privacy-policy">{{ l.t('p.privacy') }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{{ l.t('f.contact') }}</h4>
+      <ul>
+        <li>📍 {{ l.t('c.addrv') }}</li>
+        <li>📞 <a [href]="'tel:' + info.phone">{{ info.phone }}</a></li>
+        <li>✉️ <a [href]="'mailto:' + info.email">{{ info.email }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{{ l.t('f.follow') }}</h4>
+      <div class="social"><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a></div>
+      <a class="btn wa" [href]="info.whatsapp" target="_blank" rel="noopener">💬 {{ l.t('f.wa') }}</a>
+    </div>
+  </div>
+  <div class="container ftr-bar"><span>© {{ year }} {{ l.t('f.rights') }}</span><span>{{ l.t('f.made') }}</span></div>
+</footer>
+
+<a class="fab wa-fab" [href]="info.whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<button type="button" class="fab top-fab" [class.show]="showTop()" (click)="top()" aria-label="Back to top">↑</button>
